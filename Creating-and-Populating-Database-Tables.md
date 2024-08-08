@@ -1,5 +1,3 @@
-## Creating and Populating Database Tables
-
 This documentation provides a step-by-step guide for creating and populating three tables (`users`, `menu`, `orders`) in a PostgreSQL database.
 
 ### 1. Drop Existing Tables
@@ -21,8 +19,8 @@ The `users` table stores user information, including their unique ID, username, 
   - `username`: The user's name, which must be unique.
   - `password`: The user's password.
   - `role`: The role of the user (e.g., customer, staff). Defaults to 'customer'.
-  - `create_at`: Timestamp when the record is created, defaulting to the current time.
-  - `update_at`: Timestamp when the record is last updated, defaulting to the current time.
+  - `created_at`: Timestamp when the record is created, defaulting to the current time.
+  - `updated_at`: Timestamp when the record is last updated, defaulting to the current time.
 
 ```sql
 CREATE TABLE users (
@@ -30,8 +28,8 @@ CREATE TABLE users (
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role VARCHAR(100) DEFAULT 'customer' NOT NULL,
-    create_at TIMESTAMP DEFAULT NOW(),
-    update_at TIMESTAMP DEFAULT NOW()
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
 );
 ```
 
@@ -45,18 +43,18 @@ The `menu` table stores menu items, including their unique ID, name, type (e.g.,
   - `type`: The category of the item (e.g., food, drink).
   - `price`: The price of the item with two decimal places.
   - `description`: A brief description of the menu item.
-  - `create_at`: Timestamp when the record is created, defaulting to the current time.
-  - `update_at`: Timestamp when the record is last updated, defaulting to the current time.
+  - `created_at`: Timestamp when the record is created, defaulting to the current time.
+  - `updated_at`: Timestamp when the record is last updated, defaulting to the current time.
 
 ```sql
 CREATE TABLE menu (
     menu_id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL UNIQUE,
     type VARCHAR(100),
-    price NUMERIC(3, 2),
+    price NUMERIC(5, 2),
     description VARCHAR(255),
-    create_at TIMESTAMP DEFAULT NOW(),
-    update_at TIMESTAMP DEFAULT NOW()
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
 );
 ```
 
@@ -67,16 +65,16 @@ The `orders` table represents the relationship between users and the menu items 
 - **Columns:**
   - `user_id`: References the `user_id` from the `users` table. Cascading updates and deletes ensure referential integrity.
   - `menu_id`: References the `menu_id` from the `menu` table. Cascading updates and deletes ensure referential integrity.
-  - `create_at`: Timestamp when the record is created, defaulting to the current time.
-  - `update_at`: Timestamp when the record is last updated, defaulting to the current time.
+  - `created_at`: Timestamp when the record is created, defaulting to the current time.
+  - `updated_at`: Timestamp when the record is last updated, defaulting to the current time.
   - `UNIQUE (user_id, menu_id)`: Ensures that a user can only order a particular menu item once.
 
 ```sql
 CREATE TABLE orders (
     user_id INT REFERENCES users(user_id) ON UPDATE CASCADE ON DELETE CASCADE,
     menu_id INT REFERENCES menu(menu_id) ON UPDATE CASCADE ON DELETE CASCADE,
-    create_at TIMESTAMP DEFAULT NOW(),
-    update_at TIMESTAMP DEFAULT NOW(),
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
     UNIQUE (user_id, menu_id)
 );
 ```
